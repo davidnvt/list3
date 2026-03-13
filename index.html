@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Từ Vựng Tương Tác</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --success-color: #2ecc71;
+            --error-color: #e74c3c;
+            --bg-color: #f4f7f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding-top: 160px; /* Chừa chỗ cho Word Bank cố định */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Thanh Word Bank Cố Định */
+        #word-bank-container {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: white;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            padding: 20px;
+            z-index: 1000;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .word-card {
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: grab;
+            font-weight: bold;
+            user-select: none;
+            transition: transform 0.2s;
+        }
+
+        .word-card:active { cursor: grabbing; }
+        .word-card.dragging { opacity: 0.5; }
+
+        /* Vùng câu hỏi */
+        #quiz-container {
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+            margin-bottom: 100px; /* Khoảng trống cuối trang */
+        }
+
+        .sentence {
+            font-size: 1.1em;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .drop-zone {
+            display: inline-block;
+            min-width: 120px;
+            height: 30px;
+            border-bottom: 2px dashed #999;
+            margin: 0 5px;
+            vertical-align: middle;
+            text-align: center;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .drop-zone.hover { background-color: #e1f5fe; border-color: var(--primary-color); }
+        .correct { color: var(--success-color); border-bottom: 2px solid var(--success-color); }
+        .incorrect { color: var(--error-color); border-bottom: 2px solid var(--error-color); }
+
+        /* Giải thích nghĩa */
+        .explanation {
+            display: none;
+            font-size: 0.9em;
+            color: #555;
+            background: #f9f9f9;
+            padding: 10px;
+            margin-top: 10px;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        #score-board {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+
+<div id="word-bank-container">
+    <div class="word-card" draggable="true" id="hazard">hazard</div>
+    <div class="word-card" draggable="true" id="modest">modest</div>
+    <div class="word-card" draggable="true" id="plausible">plausible</div>
+    <div class="word-card" draggable="true" id="controversy">controversy</div>
+    <div class="word-card" draggable="true" id="intriguing">intriguing</div>
+    <div class="word-card" draggable="true" id="urge">urge</div>
+    <div class="word-card" draggable="true" id="sufficient">sufficient</div>
+    <div class="word-card" draggable="true" id="innate">innate</div>
+    <div class="word-card" draggable="true" id="deliberate">deliberate</div>
+    <div class="word-card" draggable="true" id="strive">strive</div>
+</div>
+
+<div id="score-board">Điểm: <span id="current-score">0</span> / 10</div>
+
+<div id="quiz-container">
+    <div class="sentence" data-answer="sufficient">
+        1. The amount of evidence presented was <span class="drop-zone" data-q="1"></span> to support the researcher’s conclusion.
+        <div class="explanation"><b>Sufficient (adj):</b> Đầy đủ. <br><i>Dịch: Lượng bằng chứng được đưa ra đã đủ để hỗ trợ kết luận của nhà nghiên cứu.</i></div>
+    </div>
+
+    <div class="sentence" data-answer="innate">
+        2. Some psychologists believe that humans have an <span class="drop-zone" data-q="2"></span> ability to learn languages.
+        <div class="explanation"><b>Innate (adj):</b> Bẩm sinh. <br><i>Dịch: Một số nhà tâm lý học tin rằng con người có khả năng bẩm sinh để học ngôn ngữ.</i></div>
+    </div>
+
+    <div class="sentence" data-answer="controversy">
+        3. The new theory sparked a great deal of <span class="drop-zone" data-q="3"></span> among experts in the field.
+        <div class="explanation"><b>Controversy (n):</b> Sự tranh luận, tranh cãi. <br><i>Dịch: Lý thuyết mới đã làm dấy lên rất nhiều sự tranh cãi giữa các chuyên gia trong lĩnh vực này.</i></div>
+    </div>
+
+    <div class="sentence" data-answer="plausible">
+        4. The explanation sounded reasonable and <span class="drop-zone" data-q="4"></span> enough to convince many researchers.
+        <div class="explanation"><b>Plausible (adj):</b> Hợp lý, đáng tin. <br><i>Dịch: Lời giải thích nghe có vẻ hợp lý và đủ thuyết phục đối với nhiều nhà nghiên cứu.</i></div>
+    </div>
+
+    <div class="sentence" data-answer="urge">
+        5. Teachers often <span class="drop-zone" data-q="5"></span> their students to develop critical thinking skills.
+        <div class="explanation"><b>Urge (v):</b> Thúc giục, khuyến khích. <br><i>Dịch: Giáo viên thường thúc giục học sinh phát triển kỹ năng tư duy phản biện.</i></div>
+    </div>
+
+    <div class="sentence" data-answer="deliberate">
+        6. The company made a <span class="drop-zone" data-q="6"></span> decision to change its strategy after analysing the market carefully.
+        <div class="explanation"><b>Deliberate (adj):</b> Thận trọng, có tính toán. <br><i>Dịch: Công ty đã đưa ra một quyết định thận trọng để thay đổi chiến lược sau khi phân tích kỹ thị trường.</i></div>
+    </div>
+
+    <div class="sentence" data-answer="modest">
+        7. Although he made an important discovery, the scientist remained <span class="drop-zone" data-q="7"></span> and avoided public attention.
+        <div class="explanation"><b>Modest (adj):</b> Khiêm tốn. <br><i>Dịch: Mặc dù đã tạo ra một khám phá quan trọng, nhà khoa học vẫn khiêm tốn và tránh sự chú ý của công chúng.</i></div>
+    </div>
+
+    <div class="sentence" data-answer="hazard">
+        8. The government has warned people about the potential <span class="drop-zone" data-q="8"></span> of working in extremely polluted environments.
+        <div class="explanation"><b>Hazard (n):</b> Mối nguy hại. <br><i>Dịch: Chính phủ đã cảnh báo người dân về những mối nguy hại tiềm tàng khi làm việc trong môi trường ô nhiễm cực độ.</i></div>
+    </div>
+
+    <div class="sentence" data-answer="intriguing">
+        9. One of the most <span class="drop-zone" data-q="9"></span> aspects of the story is how the discovery happened completely by accident.
+        <div class="explanation"><b>Intriguing (adj):</b> Hấp dẫn, gợi tò mò. <br><i>Dịch: Một trong những khía cạnh hấp dẫn nhất của câu chuyện là việc khám phá đã diễn ra hoàn toàn tình cờ.</i></div>
+    </div>
+
+    <div class="sentence" data-answer="strive">
+        10. Many young scientists <span class="drop-zone" data-q="10"></span> to make discoveries that will benefit society.
+        <div class="explanation"><b>Strive (v):</b> Phấn đấu, nỗ lực. <br><i>Dịch: Nhiều nhà khoa học trẻ nỗ lực thực hiện những khám phá có lợi cho xã hội.</i></div>
+    </div>
+</div>
+
+<script>
+    let score = 0;
+    let completedCount = 0;
+
+    // Âm thanh giả lập bằng Web Audio API để không cần file đính kèm
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+    function playSound(type) {
+        const oscillator = audioCtx.createOscillator();
+        const gainNode = audioCtx.createGain();
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        if (type === 'correct') {
+            oscillator.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+            oscillator.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.1);
+            gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.2);
+            oscillator.start();
+            oscillator.stop(audioCtx.currentTime + 0.2);
+        } else if (type === 'wrong') {
+            oscillator.frequency.setValueAtTime(220, audioCtx.currentTime);
+            gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            oscillator.start();
+            oscillator.stop(audioCtx.currentTime + 0.2);
+        } else if (type === 'finish') {
+            // Âm thanh chúc mừng
+            [523, 659, 783, 1046].forEach((freq, i) => {
+                setTimeout(() => {
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.connect(g); g.connect(audioCtx.destination);
+                    osc.frequency.value = freq;
+                    g.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.4);
+                }, i * 150);
+            });
+        }
+    }
+
+    const words = document.querySelectorAll('.word-card');
+    const dropZones = document.querySelectorAll('.drop-zone');
+
+    words.forEach(word => {
+        word.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text', e.target.id);
+            word.classList.add('dragging');
+        });
+        word.addEventListener('dragend', () => word.classList.remove('dragging'));
+    });
+
+    dropZones.forEach(zone => {
+        zone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            zone.classList.add('hover');
+        });
+
+        zone.addEventListener('dragleave', () => zone.classList.remove('hover'));
+
+        zone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            zone.classList.remove('hover');
+            
+            const wordId = e.dataTransfer.getData('text');
+            const draggedWord = document.getElementById(wordId);
+            const sentence = zone.closest('.sentence');
+            const correctAnswer = sentence.getAttribute('data-answer');
+
+            if (zone.textContent !== "") return; // Không cho ghi đè câu đã trả lời
+
+            zone.textContent = wordId;
+            completedCount++;
+
+            if (wordId === correctAnswer) {
+                zone.classList.add('correct');
+                score++;
+                document.getElementById('current-score').textContent = score;
+                playSound('correct');
+            } else {
+                zone.classList.add('incorrect');
+                playSound('wrong');
+            }
+
+            // Hiện giải thích
+            sentence.querySelector('.explanation').style.display = 'block';
+            draggedWord.style.visibility = 'hidden'; // Ẩn từ đã dùng
+
+            if (completedCount === 10) {
+                setTimeout(() => {
+                    playSound('finish');
+                    alert("Chúc mừng Thắng và các bạn đã hoàn thành bài tập! Điểm số: " + score + "/10");
+                }, 500);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
